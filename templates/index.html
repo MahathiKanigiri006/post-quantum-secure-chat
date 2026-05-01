@@ -1,0 +1,121 @@
+<!-- templates/index.html -->
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Post-Quantum Secure Chat using LWE</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background: #f5f7fa;
+        }
+
+        h1 {
+            color: #222;
+        }
+
+        .section {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 2px 8px rgba(0,0,0,0.08);
+        }
+
+        input {
+            padding: 10px;
+            margin: 8px;
+            width: 250px;
+        }
+
+        button {
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+
+        .output {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            white-space: pre-line;
+            box-shadow: 0px 2px 8px rgba(0,0,0,0.08);
+            min-height: 250px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🔐 Post-Quantum Secure Chat using LWE</h1>
+
+    <!-- Signup Section -->
+    <div class="section">
+        <h2>1. User Signup</h2>
+        <form action="/signup" method="POST">
+            <input
+                type="text"
+                name="username"
+                placeholder="Enter username"
+                required
+            >
+            <button type="submit">Signup</button>
+        </form>
+    </div>
+
+    <!-- Send Message Section -->
+    <div class="section">
+        <h2>2. Send Secure Message</h2>
+        <form action="/send_message" method="POST">
+            <input
+                type="text"
+                name="sender"
+                placeholder="Sender Name"
+                required
+            >
+
+            <input
+                type="text"
+                name="receiver"
+                placeholder="Receiver Name"
+                required
+            >
+
+            <input
+                type="text"
+                name="message"
+                placeholder="Enter Secret Message"
+                required
+            >
+
+            <br>
+
+            <button type="submit">Send Message</button>
+        </form>
+    </div>
+
+    <!-- Get Messages Section -->
+    <div class="section">
+        <h2>3. Receive Messages</h2>
+        <form action="/get_messages" method="POST">
+            <input
+                type="text"
+                name="receiver"
+                placeholder="Receiver Name"
+                required
+            >
+
+            <button type="submit">Get Messages</button>
+        </form>
+    </div>
+
+    <!-- Output Section -->
+    <div class="section">
+        <h2>4. Process Output</h2>
+
+        <div class="output">
+{{ messages }}
+        </div>
+    </div>
+
+</body>
+</html>
